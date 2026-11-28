@@ -71,10 +71,15 @@ section{padding:64px 0}
 .chip{background:var(--bg2);border:1.5px solid var(--line);color:var(--txt);border-radius:30px;padding:9px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
 .chip small{color:var(--mut);margin-left:4px}
 .chip.on,.day.on,.slot.on{border-color:var(--gold);background:rgba(201,162,90,.16);color:var(--gold2)}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
-.day{flex:0 0 64px;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:10px 0;text-align:center;cursor:pointer;color:var(--txt);font-family:Inter}
-.day small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
-.day b{display:block;font-size:22px;font-family:Oswald,sans-serif;line-height:1.2}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font-family:Oswald,sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.5px}
+.cal-h button{width:38px;height:38px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--line);color:var(--gold2);font-size:18px;cursor:pointer}
+.cal-h button:disabled{opacity:.3;cursor:not-allowed}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{text-align:center;font-size:11px;color:var(--mut);text-transform:uppercase;padding:2px 0}
+.day{aspect-ratio:1;background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;text-align:center;cursor:pointer;color:var(--txt);font:600 15px Inter,sans-serif;padding:0}
+.day.hj{border-color:var(--mut)}
+.vz{visibility:hidden}
 .day:disabled{opacity:.35;cursor:not-allowed}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .slot{background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:10px 0;color:var(--txt);font:600 14px Inter,sans-serif;cursor:pointer}
@@ -176,7 +181,7 @@ footer a{color:var(--gold2);font-weight:600}
 <div class="bk">
 <div class="bk-st"><h3><i>1</i>Serviço</h3><div class="chips" id="bkServ"></div></div>
 <div class="bk-st"><h3><i>2</i>Barbeiro</h3><div class="chips" id="bkBarb"></div></div>
-<div class="bk-st"><h3><i>3</i>Dia</h3><div class="days" id="bkDays"></div></div>
+<div class="bk-st"><h3><i>3</i>Dia</h3><div class="cal-h"><button type="button" id="calP" aria-label="Mês anterior">‹</button><b id="calM"></b><button type="button" id="calN" aria-label="Próximo mês">›</button></div><div class="days" id="bkDays"></div><p class="bk-hint" style="margin-top:8px;font-size:12.5px">Domingo fechado.</p></div>
 <div class="bk-st"><h3><i>4</i>Horário</h3><div id="bkSlots"><p class="bk-hint">Escolha um dia para ver os horários livres.</p></div></div>
 <div class="bk-st"><h3><i>5</i>Seu nome</h3><input id="bkNome" placeholder="Como podemos te chamar?" autocomplete="given-name"></div>
 <div class="resumo" id="bkRes"><span>Escolha o serviço, o dia e o horário.</span></div>
@@ -250,11 +255,23 @@ function chips(el,arr,key,lab){arr.forEach(function(x,i){var b=document.createEl
 chips($("bkServ"),SERV,"s",function(x){return x[0]+"<small>R$"+x[1]+"</small>"});
 chips($("bkBarb"),BARB,"b",function(x){return x});
 var hoje=new Date();hoje.setHours(0,0,0,0);
-for(var i=0;i<14;i++){(function(d){var b=document.createElement("button");b.type="button";b.className="day";
- b.innerHTML="<small>"+(i==0?"hoje":DS[d.getDay()])+"</small><b>"+d.getDate()+"</b><small>"+pad(d.getMonth()+1)+"</small>";
- if(d.getDay()==0){b.disabled=true;b.title="Fechado"}
- b.onclick=function(){$("bkDays").querySelectorAll(".day").forEach(function(c){c.classList.remove("on")});b.classList.add("on");st.d=d;st.h=null;slots();upd()};
- $("bkDays").appendChild(b)})(new Date(hoje.getTime()+i*864e5))}
+var MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var cy=hoje.getFullYear(),cm=hoje.getMonth(),MAX=12; // até 12 meses à frente
+function off(){return (cy-hoje.getFullYear())*12+cm-hoje.getMonth()}
+function cal(){var g=$("bkDays");g.innerHTML="";$("calM").textContent=MES[cm]+" "+cy;
+ $("calP").disabled=off()<=0;$("calN").disabled=off()>=MAX;
+ ["D","S","T","Q","Q","S","S"].forEach(function(w){var e=document.createElement("div");e.className="wd";e.textContent=w;g.appendChild(e)});
+ var first=new Date(cy,cm,1).getDay(),n=new Date(cy,cm+1,0).getDate();
+ for(var k=0;k<first;k++){var e=document.createElement("div");e.className="vz";g.appendChild(e)}
+ for(var dd=1;dd<=n;dd++){(function(d){var b=document.createElement("button");b.type="button";b.className="day";b.textContent=d.getDate();
+  if(d<hoje||d.getDay()==0)b.disabled=true;
+  if(+d==+hoje)b.classList.add("hj");
+  if(st.d&&+d==+st.d)b.classList.add("on");
+  b.onclick=function(){g.querySelectorAll(".day").forEach(function(c){c.classList.remove("on")});b.classList.add("on");st.d=d;st.h=null;slots();upd()};
+  g.appendChild(b)})(new Date(cy,cm,dd))}}
+$("calP").onclick=function(){cm--;if(cm<0){cm=11;cy--}cal()};
+$("calN").onclick=function(){cm++;if(cm>11){cm=0;cy++}cal()};
+cal();
 function slots(){var d=st.d,ini=d.getDay()==6?8:9,fim=d.getDay()==6?18:20,box=$("bkSlots");box.innerHTML="";var g=document.createElement("div");g.className="slots";
  var agora=new Date(),n=0;
  for(var h=ini;h<fim;h++)for(var m=0;m<60;m+=30){(function(t){var b=document.createElement("button");b.type="button";b.className="slot";b.textContent=t;
