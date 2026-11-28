@@ -61,6 +61,32 @@ section{padding:64px 0}
 .combo p{color:var(--mut);font-size:14px}
 .combo .pr{font-family:Oswald,sans-serif;font-size:30px;color:var(--gold2)}
 .combo .pr s{font-size:17px;color:var(--mut);margin-right:6px}
+
+/* agendamento */
+#agendar .bk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.bk-st{margin-bottom:22px}
+.bk-st h3{font-size:15px;color:var(--gold2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.bk-st h3 i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1a140a;display:inline-grid;place-items:center;font-size:13px;font-family:Inter}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg2);border:1.5px solid var(--line);color:var(--txt);border-radius:30px;padding:9px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+.chip small{color:var(--mut);margin-left:4px}
+.chip.on,.day.on,.slot.on{border-color:var(--gold);background:rgba(201,162,90,.16);color:var(--gold2)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 64px;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:10px 0;text-align:center;cursor:pointer;color:var(--txt);font-family:Inter}
+.day small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+.day b{display:block;font-size:22px;font-family:Oswald,sans-serif;line-height:1.2}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:10px 0;color:var(--txt);font:600 14px Inter,sans-serif;cursor:pointer}
+.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.bk-hint{color:var(--mut);font-size:14px}
+.bk input{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--txt);font:16px Inter,sans-serif}
+.bk input:focus{outline:none;border-color:var(--gold)}
+.resumo{background:var(--bg2);border:1px dashed var(--gold);border-radius:14px;padding:14px 16px;font-size:14.5px;margin-bottom:14px;line-height:1.8}
+.resumo span{color:var(--mut)}
+.bk .go{width:100%;justify-content:center;border:0;cursor:pointer;font-size:16px}
+.bk .go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+@media(min-width:760px){.slots{grid-template-columns:repeat(6,1fr)}}
 /* galeria */
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g{aspect-ratio:4/5;border-radius:16px;position:relative;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end;padding:14px}
@@ -119,8 +145,8 @@ footer a{color:var(--gold2);font-weight:600}
 
 <nav class="nav"><div class="wrap">
 <div class="brand"><svg viewBox="0 0 24 24" stroke="#c9a25a"><use href="#tes"/></svg>Navalha de Ferro</div>
-<div class="nav-links"><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#horarios">Horários</a></div>
-<a class="mini" href="#" data-wa><svg><use href="#wa"/></svg>Agendar</a>
+<div class="nav-links"><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#agendar">Agendar</a><a href="#horarios">Horários</a></div>
+<a class="mini" href="#agendar"><svg><use href="#wa"/></svg>Agendar</a>
 </div></nav>
 
 <header class="hero"><div class="poste"></div><div class="wrap">
@@ -128,7 +154,7 @@ footer a{color:var(--gold2);font-weight:600}
 <h1>Corte na régua,<br><span>sem fila.</span></h1>
 <p>Corte, barba e acabamento com hora marcada. Agende pelo WhatsApp em menos de 1 minuto e chegue só na hora do seu horário.</p>
 <div class="btns">
-<a class="btn btn-wa" href="#" data-wa><svg><use href="#wa"/></svg>Agendar pelo WhatsApp</a>
+<a class="btn btn-wa" href="#agendar"><svg><use href="#wa"/></svg>Agendar meu horário</a>
 <a class="btn btn-out" href="#servicos">Ver serviços e preços</a>
 </div>
 <div class="stats"><div><b>4</b><span>barbeiros</span></div><div><b>Seg–Sáb</b><span>com horário marcado</span></div><div><b>Pix</b><span>e cartão</span></div></div>
@@ -143,6 +169,19 @@ footer a{color:var(--gold2);font-weight:600}
 <div class="s"><div class="ic"><svg><use href="#star"/></svg></div><div><h3>Sobrancelha</h3><p>Na navalha ou pinça</p></div><div class="pr">R$15<small>10 min</small></div></div>
 </div>
 <div class="combo"><div><b>Combo corte + barba</b><p>O mais pedido da casa</p></div><div class="pr"><s>R$70</s>R$60</div></div>
+</div></section>
+
+<section id="agendar"><div class="wrap">
+<div class="sec-h"><small>Rápido e sem ligação</small><h2>Agende seu horário</h2></div>
+<div class="bk">
+<div class="bk-st"><h3><i>1</i>Serviço</h3><div class="chips" id="bkServ"></div></div>
+<div class="bk-st"><h3><i>2</i>Barbeiro</h3><div class="chips" id="bkBarb"></div></div>
+<div class="bk-st"><h3><i>3</i>Dia</h3><div class="days" id="bkDays"></div></div>
+<div class="bk-st"><h3><i>4</i>Horário</h3><div id="bkSlots"><p class="bk-hint">Escolha um dia para ver os horários livres.</p></div></div>
+<div class="bk-st"><h3><i>5</i>Seu nome</h3><input id="bkNome" placeholder="Como podemos te chamar?" autocomplete="given-name"></div>
+<div class="resumo" id="bkRes"><span>Escolha o serviço, o dia e o horário.</span></div>
+<button class="btn btn-wa go" id="bkGo" disabled><svg><use href="#wa"/></svg>Confirmar pelo WhatsApp</button>
+</div>
 </div></section>
 
 <section id="galeria" style="background:var(--bg2)"><div class="wrap">
@@ -183,7 +222,7 @@ footer a{color:var(--gold2);font-weight:600}
 <section class="final"><div class="wrap">
 <h2>Bora dar um tapa no visual?</h2>
 <p>Escolha o serviço, mande uma mensagem e garanta o seu horário.</p>
-<a class="btn btn-wa" href="#" data-wa><svg><use href="#wa"/></svg>Agendar meu horário</a>
+<a class="btn btn-wa" href="#agendar"><svg><use href="#wa"/></svg>Agendar meu horário</a>
 </div></section>
 
 <footer>Barbearia Navalha de Ferro é um negócio fictício, usado só como exemplo.<br>Site criado por <a href="#" data-wa>Wesley Vinicius</a> · Quer um site assim? Chama no WhatsApp.</footer>
@@ -195,6 +234,42 @@ var WA="5511942678105";
 var MSG="Oi Wesley! Vi o site de exemplo da barbearia e quero um site assim para o meu negócio.";
 var url="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG);
 document.querySelectorAll("[data-wa]").forEach(function(a){a.href=url;a.target="_blank";a.rel="noopener";});
+</script>
+<script>
+// No site real, aqui vai o WhatsApp do barbeiro
+var BARBEIRO="5511942678105";
+var SERV=[["Corte masculino",40],["Barba",30],["Degradê / Fade",45],["Sobrancelha",15],["Combo corte + barba",60]];
+var BARB=["Sem preferência","Rafael","Bruno","Diego","Lucas"];
+var DS=["dom","seg","ter","qua","qui","sex","sáb"],DL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+var st={s:null,b:"Sem preferência",d:null,h:null};
+function $(i){return document.getElementById(i)}
+function pad(n){return(n<10?"0":"")+n}
+function chips(el,arr,key,lab){arr.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.className="chip";b.innerHTML=lab(x);
+ if(key=="b"&&i==0)b.classList.add("on");
+ b.onclick=function(){el.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on")});b.classList.add("on");st[key]=x;upd()};el.appendChild(b)})}
+chips($("bkServ"),SERV,"s",function(x){return x[0]+"<small>R$"+x[1]+"</small>"});
+chips($("bkBarb"),BARB,"b",function(x){return x});
+var hoje=new Date();hoje.setHours(0,0,0,0);
+for(var i=0;i<14;i++){(function(d){var b=document.createElement("button");b.type="button";b.className="day";
+ b.innerHTML="<small>"+(i==0?"hoje":DS[d.getDay()])+"</small><b>"+d.getDate()+"</b><small>"+pad(d.getMonth()+1)+"</small>";
+ if(d.getDay()==0){b.disabled=true;b.title="Fechado"}
+ b.onclick=function(){$("bkDays").querySelectorAll(".day").forEach(function(c){c.classList.remove("on")});b.classList.add("on");st.d=d;st.h=null;slots();upd()};
+ $("bkDays").appendChild(b)})(new Date(hoje.getTime()+i*864e5))}
+function slots(){var d=st.d,ini=d.getDay()==6?8:9,fim=d.getDay()==6?18:20,box=$("bkSlots");box.innerHTML="";var g=document.createElement("div");g.className="slots";
+ var agora=new Date(),n=0;
+ for(var h=ini;h<fim;h++)for(var m=0;m<60;m+=30){(function(t){var b=document.createElement("button");b.type="button";b.className="slot";b.textContent=t;
+  var dt=new Date(d);dt.setHours(+t.slice(0,2),+t.slice(3));
+  var ocup=((d.getDate()*7+h*3+m)%5==0); // horários já ocupados (exemplo)
+  if(dt<=agora||ocup){b.disabled=true}else n++;
+  b.onclick=function(){g.querySelectorAll(".slot").forEach(function(c){c.classList.remove("on")});b.classList.add("on");st.h=t;upd()};g.appendChild(b)})(pad(h)+":"+pad(m))}
+ box.appendChild(g);if(!n)box.innerHTML='<p class="bk-hint">Sem horários livres nesse dia. Escolha outro.</p>'}
+function dia(d){return DL[d.getDay()]+", "+pad(d.getDate())+"/"+pad(d.getMonth()+1)}
+function upd(){var ok=st.s&&st.d&&st.h;
+ $("bkRes").innerHTML=st.s||st.d?("<span>Serviço:</span> "+(st.s?st.s[0]+" · R$"+st.s[1]:"—")+"<br><span>Barbeiro:</span> "+st.b+"<br><span>Quando:</span> "+(st.d?dia(st.d):"—")+(st.h?" às "+st.h:"")):"<span>Escolha o serviço, o dia e o horário.</span>";
+ $("bkGo").disabled=!ok}
+$("bkGo").onclick=function(){var nome=$("bkNome").value.trim();
+ var msg="Olá! Quero agendar um horário na Navalha de Ferro 💈\n\n✂️ Serviço: "+st.s[0]+" (R$"+st.s[1]+")\n💈 Barbeiro: "+st.b+"\n📅 Dia: "+dia(st.d)+"\n⏰ Horário: "+st.h+(nome?"\n🙋 Nome: "+nome:"")+"\n\nPode confirmar?";
+ window.open("https://wa.me/"+BARBEIRO+"?text="+encodeURIComponent(msg),"_blank")};
 </script>
 </body>
 </html>
