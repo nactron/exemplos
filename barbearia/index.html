@@ -28,10 +28,8 @@ h1,h2,h3,.brand{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;le
 .nav .mini{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:30px;display:flex;align-items:center;gap:6px}
 .nav .mini svg{width:16px;height:16px}
 /* hero */
-.hero{position:relative;overflow:hidden;padding:64px 0 70px;background:
-radial-gradient(circle at 85% 15%,rgba(201,162,90,.22),transparent 45%),
-repeating-linear-gradient(135deg,#141210 0 18px,#171513 18px 36px)}
-.hero .poste{position:absolute;right:-10px;top:30px;width:70px;height:260px;border-radius:36px;background:repeating-linear-gradient(160deg,#b8322a 0 22px,#f3eee6 22px 44px,#24407a 44px 66px,#f3eee6 66px 88px);opacity:.18;transform:rotate(8deg)}
+.hero{position:relative;overflow:hidden;padding:64px 0 70px;background:linear-gradient(180deg,rgba(12,11,10,.6),rgba(12,11,10,.3) 45%,rgba(12,11,10,.9)),linear-gradient(90deg,rgba(12,11,10,.75),rgba(12,11,10,.05)),url(img/hero.webp) 28% center/cover no-repeat}
+.hero .poste{display:none;position:absolute;right:-10px;top:30px;width:70px;height:260px;border-radius:36px;background:repeating-linear-gradient(160deg,#b8322a 0 22px,#f3eee6 22px 44px,#24407a 44px 66px,#f3eee6 66px 88px);opacity:.18;transform:rotate(8deg)}
 .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);font-size:12.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:30px;margin-bottom:18px}
 .hero h1{font-size:clamp(40px,11vw,76px);line-height:1;font-weight:700;margin-bottom:16px}
 .hero h1 span{color:var(--gold)}
@@ -67,7 +65,7 @@ section{padding:64px 0}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g{aspect-ratio:4/5;border-radius:16px;position:relative;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end;padding:14px}
 .g span{position:relative;z-index:2;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:17px}
-.g svg{position:absolute;inset:0;margin:auto;width:46%;height:46%;opacity:.28}
+.g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.g:hover img{transform:scale(1.05)}
 .g1{background:linear-gradient(160deg,#3a2c1c,#151311)}.g2{background:linear-gradient(160deg,#202838,#121316)}
 .g3{background:linear-gradient(160deg,#2c1d1d,#141212)}.g4{background:linear-gradient(160deg,#24291f,#121411)}
 .g::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.6))}
@@ -103,7 +101,7 @@ footer a{color:var(--gold2);font-weight:600}
 @keyframes pul{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5),0 10px 26px rgba(0,0,0,.45)}60%{box-shadow:0 0 0 14px rgba(37,211,102,0),0 10px 26px rgba(0,0,0,.45)}}
 @media(min-width:760px){
 .nav-links{display:flex}.serv{grid-template-columns:1fr 1fr}.gal{grid-template-columns:repeat(4,1fr)}
-.dif{grid-template-columns:repeat(3,1fr)}.info{grid-template-columns:1fr 1fr}.hero{padding:100px 0}.hero .poste{opacity:.3;right:60px}}
+.dif{grid-template-columns:repeat(3,1fr)}.info{grid-template-columns:1fr 1fr}.hero{padding:100px 0}.hero .poste{display:none;opacity:.3;right:60px}}
 @media(prefers-reduced-motion:reduce){.fab{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -151,10 +149,10 @@ footer a{color:var(--gold2);font-weight:600}
 <section id="galeria" style="background:var(--bg2)"><div class="wrap">
 <div class="sec-h"><small>Nosso trabalho</small><h2>Galeria</h2></div>
 <div class="gal">
-<div class="g g1"><svg stroke="#e6c584"><use href="#tes"/></svg><span>Degradê</span></div>
-<div class="g g2"><svg stroke="#e6c584"><use href="#nav"/></svg><span>Barba</span></div>
-<div class="g g3"><svg stroke="#e6c584"><use href="#bar"/></svg><span>Social</span></div>
-<div class="g g4"><svg stroke="#e6c584"><use href="#star"/></svg><span>Freestyle</span></div>
+<div class="g g1"><img src="img/degrade.webp" alt="Degradê na Barbearia Navalha de Ferro" loading="lazy"><span>Degradê</span></div>
+<div class="g g2"><img src="img/barba.webp" alt="Barba na Barbearia Navalha de Ferro" loading="lazy"><span>Barba</span></div>
+<div class="g g3"><img src="img/social.webp" alt="Social na Barbearia Navalha de Ferro" loading="lazy"><span>Social</span></div>
+<div class="g g4"><img src="img/freestyle.webp" alt="Freestyle na Barbearia Navalha de Ferro" loading="lazy"><span>Freestyle</span></div>
 </div>
 <p class="gal-n">No site do seu negócio, aqui entram as fotos reais dos seus cortes.</p>
 </div></section>
