@@ -84,11 +84,10 @@ section{padding:64px 0}
 .box h3 svg{width:20px;height:20px;stroke:var(--gold)}
 .hr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .hr:last-child{border:0}.hr b{font-weight:600}.hr .off{color:#e07a6b}
-.mapa{margin-top:14px;height:150px;border-radius:12px;background:
-linear-gradient(90deg,transparent 48%,#2e2a25 48% 52%,transparent 52%),
-linear-gradient(0deg,transparent 46%,#2e2a25 46% 54%,transparent 54%),
-linear-gradient(35deg,transparent 60%,#29251f 60% 63%,transparent 63%),#1a1816;position:relative}
-.mapa i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-26px 0 0 -13px;background:var(--gold);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.mapa{margin-top:14px;height:230px;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.mapa iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+.mapa-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--gold2);font-weight:600;font-size:14.5px;text-decoration:none}
+.mapa-btn svg{width:18px;height:18px;stroke:var(--gold2)}
 .box p{color:var(--mut);font-size:15px}
 /* cta final */
 .final{text-align:center;background:linear-gradient(180deg,var(--bg),#1b160f);border-top:1px solid var(--line)}
@@ -176,8 +175,9 @@ footer a{color:var(--gold2);font-weight:600}
 <div class="hr"><b>Domingo</b><span class="off">Fechado</span></div>
 </div>
 <div class="box"><h3><svg><use href="#pin"/></svg>Onde estamos</h3>
-<p>Rua do Exemplo, 123 · Centro<br>Estacionamento na rua</p>
-<div class="mapa"><i></i></div>
+<p>Av. Brasil, Centro · Tangará da Serra - MT<br>Estacionamento na rua</p>
+<div class="mapa"><iframe src="https://www.google.com/maps?q=Avenida%20Brasil%2C%20Centro%2C%20Tangar%C3%A1%20da%20Serra%20-%20MT&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa da academia"></iframe></div>
+<a class="mapa-btn" href="https://www.google.com/maps/search/?api=1&query=Avenida%20Brasil%2C%20Centro%2C%20Tangar%C3%A1%20da%20Serra%20-%20MT" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Como chegar · abrir no Google Maps</a>
 </div>
 </div>
 </div></section>
