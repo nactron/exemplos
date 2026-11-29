@@ -62,6 +62,22 @@ section{padding:64px 0}
 .combo .pr{font-family:Oswald,sans-serif;font-size:30px;color:var(--gold2)}
 .combo .pr s{font-size:17px;color:var(--mut);margin-right:6px}
 
+
+/* lightbox galeria */
+.g{cursor:pointer}
+.g::after{content:"Ver foto";position:absolute;top:12px;right:12px;background:rgba(12,11,10,.65);color:var(--gold2);font:600 11px Inter,sans-serif;padding:5px 9px;border-radius:20px;letter-spacing:.3px}
+.lb{position:fixed;inset:0;z-index:999;background:rgba(8,7,6,.985);display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 16px 24px}
+.lb.on{display:flex}
+.lb-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.lb-back{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--txt);font:600 14.5px Inter,sans-serif;padding:10px 16px;border-radius:30px;cursor:pointer}
+.lb-count{color:var(--mut);font:500 13px Inter,sans-serif}
+.lb-img{max-width:100%;max-height:68vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);object-fit:contain;touch-action:pan-y}
+.lb-cap{margin-top:14px;text-align:center}
+.lb-cap b{display:block;font-family:Oswald,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.5px}
+.lb-cap span{color:var(--mut);font-size:14px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(30,27,24,.85);border:1px solid var(--line);color:var(--gold2);font-size:24px;cursor:pointer}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lb .btn{margin-top:16px}
 /* agendamento */
 #agendar .bk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .bk-st{margin-bottom:22px}
@@ -287,6 +303,34 @@ function upd(){var ok=st.s&&st.d&&st.h;
 $("bkGo").onclick=function(){var nome=$("bkNome").value.trim();
  var msg="Olá! Quero agendar um horário na Navalha de Ferro 💈\n\n✂️ Serviço: "+st.s[0]+" (R$"+st.s[1]+")\n💈 Barbeiro: "+st.b+"\n📅 Dia: "+dia(st.d)+"\n⏰ Horário: "+st.h+(nome?"\n🙋 Nome: "+nome:"")+"\n\nPode confirmar?";
  window.open("https://wa.me/"+BARBEIRO+"?text="+encodeURIComponent(msg),"_blank")};
+</script>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria de cortes">
+ <div class="lb-top"><button class="lb-back" id="lbBack" type="button">← Voltar ao site</button><span class="lb-count" id="lbCount"></span></div>
+ <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Anterior">‹</button>
+ <img class="lb-img" id="lbImg" alt="">
+ <div class="lb-cap"><b id="lbTit"></b><span id="lbDesc"></span></div>
+ <a class="btn btn-wa" href="#agendar" id="lbAg"><svg><use href="#wa"/></svg>Quero esse corte</a>
+ <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Próxima">›</button>
+</div>
+<script>
+(function(){
+ var D={"Degradê":"Fade bem marcado, acabamento na navalha","Barba":"Toalha quente, navalha e balm","Social":"Clássico, alinhado e fácil de manter","Freestyle":"Desenho feito na máquina, do seu jeito"};
+ var gs=[].slice.call(document.querySelectorAll('#galeria .g')),i=0,lb=document.getElementById('lb'),img=document.getElementById('lbImg');
+ function show(k){i=(k+gs.length)%gs.length;var g=gs[i],t=g.querySelector('span').textContent;img.src=g.querySelector('img').src;img.alt=t;
+  document.getElementById('lbTit').textContent=t;document.getElementById('lbDesc').textContent=D[t]||'';document.getElementById('lbCount').textContent=(i+1)+' / '+gs.length}
+ function open(k){show(k);lb.classList.add('on');document.body.style.overflow='hidden'}
+ function close(){lb.classList.remove('on');document.body.style.overflow=''}
+ gs.forEach(function(g,k){g.addEventListener('click',function(){open(k)})});
+ document.getElementById('lbBack').onclick=close;
+ document.getElementById('lbPrev').onclick=function(){show(i-1)};
+ document.getElementById('lbNext').onclick=function(){show(i+1)};
+ document.getElementById('lbAg').addEventListener('click',close);
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+ var x0=null;img.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+ img.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+})();
 </script>
 </body>
 </html>
