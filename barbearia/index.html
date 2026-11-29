@@ -119,6 +119,8 @@ section{padding:64px 0}
 .slot{background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:10px 0;color:var(--txt);font:600 14px Inter,sans-serif;cursor:pointer}
 .slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
 .bk-hint{color:var(--mut);font-size:14px}
+.bk textarea{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--txt);font:16px Inter,sans-serif;resize:vertical;min-height:88px}
+.bk textarea:focus{outline:none;border-color:var(--gold)}
 .bk input{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--txt);font:16px Inter,sans-serif}
 .bk input:focus{outline:none;border-color:var(--gold)}
 .resumo{background:var(--bg2);border:1px dashed var(--gold);border-radius:14px;padding:14px 16px;font-size:14.5px;margin-bottom:14px;line-height:1.8}
@@ -225,11 +227,12 @@ footer a{color:var(--gold2);font-weight:600}
 <section id="agendar"><div class="wrap">
 <div class="sec-h"><small>Rápido e sem ligação</small><h2>Agende seu horário</h2></div>
 <div class="bk">
-<div class="bk-st"><h3><i>1</i>Serviço</h3><div class="chips" id="bkServ"></div></div>
-<div class="bk-st"><h3><i>2</i>Barbeiro</h3><div class="chips" id="bkBarb"></div></div>
-<div class="bk-st"><h3><i>3</i>Dia</h3><div class="cal-h"><button type="button" id="calP" aria-label="Mês anterior">‹</button><b id="calM"></b><button type="button" id="calN" aria-label="Próximo mês">›</button></div><div class="days" id="bkDays"></div><p class="bk-hint" style="margin-top:8px;font-size:12.5px">Domingo fechado.</p></div>
-<div class="bk-st"><h3><i>4</i>Horário</h3><div id="bkSlots"><p class="bk-hint">Escolha um dia para ver os horários livres.</p></div></div>
-<div class="bk-st"><h3><i>5</i>Seu nome</h3><input id="bkNome" placeholder="Como podemos te chamar?" autocomplete="given-name"></div>
+<div class="bk-st"><h3>Serviço</h3><div class="chips" id="bkServ"></div></div>
+<div class="bk-st"><h3>Barbeiro</h3><div class="chips" id="bkBarb"></div></div>
+<div class="bk-st"><h3>Dia</h3><div class="cal-h"><button type="button" id="calP" aria-label="Mês anterior">‹</button><b id="calM"></b><button type="button" id="calN" aria-label="Próximo mês">›</button></div><div class="days" id="bkDays"></div><p class="bk-hint" style="margin-top:8px;font-size:12.5px">Domingo fechado.</p></div>
+<div class="bk-st"><h3>Horário</h3><div id="bkSlots"><p class="bk-hint">Escolha um dia para ver os horários livres.</p></div></div>
+<div class="bk-st"><h3>Seu nome</h3><input id="bkNome" placeholder="Como podemos te chamar?" autocomplete="given-name"></div>
+<div class="bk-st"><h3>Detalhes do corte <small style="color:var(--mut);font:400 12.5px Inter,sans-serif">(opcional)</small></h3><textarea id="bkObs" rows="3" placeholder="Dê mais informações do seu corte"></textarea></div>
 <div class="resumo" id="bkRes"><span>Escolha o serviço, o dia e o horário.</span></div>
 <button class="btn btn-wa go" id="bkGo" disabled><svg><use href="#wa"/></svg>Confirmar pelo WhatsApp</button>
 </div>
@@ -320,8 +323,8 @@ function dia(d){return DL[d.getDay()]+", "+pad(d.getDate())+"/"+pad(d.getMonth()
 function upd(){var ok=st.s&&st.d&&st.h;
  $("bkRes").innerHTML=st.s||st.d?("<span>Serviço:</span> "+(st.s?st.s[0]+" · R$"+st.s[1]:"—")+"<br><span>Barbeiro:</span> "+st.b+"<br><span>Quando:</span> "+(st.d?dia(st.d):"—")+(st.h?" às "+st.h:"")):"<span>Escolha o serviço, o dia e o horário.</span>";
  $("bkGo").disabled=!ok}
-$("bkGo").onclick=function(){var nome=$("bkNome").value.trim();
- var msg="Olá! Quero agendar um horário na Navalha de Ferro 💈\n\n✂️ Serviço: "+st.s[0]+" (R$"+st.s[1]+")\n💈 Barbeiro: "+st.b+"\n📅 Dia: "+dia(st.d)+"\n⏰ Horário: "+st.h+(nome?"\n🙋 Nome: "+nome:"")+"\n\nPode confirmar?";
+$("bkGo").onclick=function(){var nome=$("bkNome").value.trim(),obs=$("bkObs").value.trim();
+ var msg="Olá! Quero agendar um horário na Navalha de Ferro 💈\n\n✂️ Serviço: "+st.s[0]+" (R$"+st.s[1]+")\n💈 Barbeiro: "+st.b+"\n📅 Dia: "+dia(st.d)+"\n⏰ Horário: "+st.h+(nome?"\n🙋 Nome: "+nome:"")+(obs?"\n📝 Detalhes: "+obs:"")+"\n\nPode confirmar?";
  window.open("https://wa.me/"+BARBEIRO+"?text="+encodeURIComponent(msg),"_blank")};
 </script>
 
