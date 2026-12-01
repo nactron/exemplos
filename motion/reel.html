@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;background:#fff}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}
+.w{background:#f4f5f8;color:#14161c}.b{background:#1f3fe0;color:#fff}.d{background:#0d0f17;color:#fff}
+.el{opacity:0;will-change:transform}
+.sm{font-size:60px;font-weight:600;letter-spacing:-1px}
+.big{font-family:'Inter Display',Inter;font-size:230px;font-weight:900;letter-spacing:-8px;line-height:1}
+.mid{font-family:'Inter Display',Inter;font-size:112px;font-weight:900;letter-spacing:-4px;line-height:1.02}
+.blue{color:#1f3fe0}
+.search{width:860px;height:120px;border-radius:60px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.12);display:flex;align-items:center;padding:0 44px;font-size:46px;color:#333;gap:26px;text-align:left}
+.res{width:860px;background:#fff;border-radius:34px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:30px 38px;display:flex;align-items:center;gap:28px;text-align:left;margin-top:26px}
+.res .t{font-size:40px;font-weight:700}.res .s{font-size:30px;color:#777;margin-top:6px}
+.tag{margin-left:auto;background:#e6ecff;color:#1f3fe0;font-weight:800;font-size:30px;padding:12px 22px;border-radius:40px;white-space:nowrap}
+.thumb{width:96px;height:96px;border-radius:22px;background:linear-gradient(135deg,#c9d3ff,#8ea2ff);flex:none}
+.phone{width:560px;height:1130px;border-radius:84px;background:#0b0b0f;padding:22px;box-shadow:0 40px 90px rgba(10,20,80,.35)}
+.scr{width:100%;height:100%;border-radius:64px;overflow:hidden;position:relative;background:#111}
+.scr img{width:100%;position:absolute;left:0;top:0}
+.chip{font-size:42px;font-weight:800;background:#fff;color:#1f3fe0;padding:20px 34px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.btn{background:#1f3fe0;color:#fff;font-size:120px;font-weight:900;padding:30px 90px;border-radius:40px;letter-spacing:-2px;box-shadow:0 20px 50px rgba(31,63,224,.4)}
+.follow{display:flex;align-items:center;gap:26px;background:#fff;padding:22px 26px 22px 22px;border-radius:70px;box-shadow:0 12px 36px rgba(0,0,0,.1);font-size:44px;font-weight:700}
+.av{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#1f3fe0,#7b93ff);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:44px}
+.fb{background:#1f3fe0;color:#fff;padding:16px 38px;border-radius:40px;font-size:38px}
+.strike{position:relative;display:inline-block}
+</style></head><body>
+
+<div class="sc w" id="s1">
+  <div class="el sm" data-a="0.15">Seu negócio é</div>
+  <div class="el big blue" data-a="0.45" data-pop>bom</div>
+  <div id="store" style="margin-top:70px;position:relative;width:520px;height:470px">
+<div id="shadow" style="position:absolute;left:40px;right:40px;bottom:0;height:40px;border-radius:50%;background:rgba(31,63,224,.18);filter:blur(6px)"></div>
+<svg id="storeimg" style="position:absolute;left:0;top:0;transform-origin:50% 100%" width="520" height="450" viewBox="0 0 520 450">
+<defs><clipPath id="aw"><rect x="40" y="30" width="440" height="140" rx="0"/></clipPath></defs>
+<rect x="70" y="120" width="380" height="310" rx="26" fill="#fbfcff" stroke="#e3e7f5" stroke-width="4"/>
+<rect x="105" y="215" width="80" height="70" rx="10" fill="#cfd8f5"/>
+<rect x="335" y="215" width="80" height="70" rx="10" fill="#cfd8f5"/>
+<rect x="215" y="235" width="90" height="195" rx="12" fill="#1f3fe0"/>
+<circle cx="288" cy="335" r="6" fill="#fff" opacity=".8"/>
+<g>
+<path d="M45 60 h86 v70 a43 43 0 0 1 -86 0z" fill="#1f3fe0"/>
+<path d="M131 60 h86 v70 a43 43 0 0 1 -86 0z" fill="#fff" stroke="#dfe4f2" stroke-width="3"/>
+<path d="M217 60 h86 v70 a43 43 0 0 1 -86 0z" fill="#1f3fe0"/>
+<path d="M303 60 h86 v70 a43 43 0 0 1 -86 0z" fill="#fff" stroke="#dfe4f2" stroke-width="3"/>
+<path d="M389 60 h86 v70 a43 43 0 0 1 -86 0z" fill="#1f3fe0"/>
+</g>
+<rect x="30" y="30" width="460" height="42" rx="21" fill="#1f3fe0"/>
+</svg></div>
+</div>
+
+<div class="sc b" id="s2">
+  <div class="el sm" data-a="2.35">Seu atendimento é</div>
+  <div class="el big" data-a="2.6" data-pop>bom</div>
+  <div class="el" data-a="2.95" data-pop style="font-size:120px;margin-top:50px;letter-spacing:10px">★★★★★</div>
+</div>
+
+<div class="sc w" id="s3" style="justify-content:flex-start;padding-top:250px">
+  <div class="el sm" data-a="4.35" style="margin-bottom:50px">Mas quando procuram no Google…</div>
+  <div class="el search" data-a="4.55"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#1f3fe0" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="typed"></span><span id="cur" style="width:4px;height:52px;background:#1f3fe0;display:inline-block;margin-left:-18px"></span></div>
+  <div class="el res" data-a="5.55"><div class="thumb"></div><div><div class="t">Barbearia do concorrente</div><div class="s">★ 4,8 · Aberto agora</div></div><div class="tag">🌐 Site</div></div>
+  <div class="el res" data-a="5.75"><div class="thumb" style="background:linear-gradient(135deg,#ffd3c9,#ff9f8e)"></div><div><div class="t">Studio Corte & Cia</div><div class="s">★ 4,7 · Agendamento online</div></div><div class="tag">🌐 Site</div></div>
+  <div class="el res" data-a="5.95" style="opacity:.0"><div class="thumb" style="background:#ddd"></div><div><div class="t" style="color:#999">A sua barbearia</div><div class="s">Sem site</div></div></div>
+  <div class="el mid blue" data-a="6.45" data-pop style="margin-top:80px">te acham?</div>
+</div>
+
+<div class="sc d" id="s4">
+  <div class="el mid" data-a="7.55">Seu concorrente<br>tem site.</div>
+  <div class="el mid" data-a="8.25" data-pop style="color:#ff5a5a;margin-top:60px">Você não.</div>
+</div>
+
+<div class="sc b" id="s5" style="justify-content:flex-start;padding-top:150px">
+  <div class="el sm" data-a="9.5" style="font-size:66px;font-weight:800;margin-bottom:50px">Um site assim 👇</div>
+  <div class="el phone" data-a="9.6"><div class="scr"><img id="siteimg" src="site_c.jpg"></div></div>
+  <div style="position:absolute;left:0;right:0;top:760px;height:600px">
+    <div class="el chip" data-a="10.3" data-pop style="position:absolute;left:40px;top:0">💈 Serviços e preços</div>
+    <div class="el chip" data-a="10.9" data-pop style="position:absolute;right:40px;top:190px">📸 Fotos</div>
+    <div class="el chip" data-a="11.5" data-pop style="position:absolute;left:40px;top:380px">📅 Agendamentos</div>
+    <div class="el chip" data-a="11.95" data-pop style="position:absolute;right:50px;top:560px">💬 Botão do WhatsApp</div>
+  </div>
+</div>
+
+<div class="sc w" id="s6">
+  <div class="el sm" data-a="12.75">Quer um site assim</div>
+  <div class="el mid blue" data-a="13.0" data-pop style="margin-top:20px">pro seu<br>negócio?</div>
+</div>
+
+<div class="sc w" id="s7">
+  <div class="el mid" data-a="14.45">Comente</div>
+  <div class="el btn" data-a="14.75" data-pop style="margin-top:50px">"SITE" <span id="chk" style="opacity:0">✓</span></div>
+  <div class="el sm" data-a="15.6" style="font-size:48px;margin-top:60px;color:#555">que eu te mando um exemplo no direct</div>
+  <div class="el" data-a="16.1" style="margin-top:70px;font-size:56px;font-weight:800">Me siga</div>
+  <div class="el follow" data-a="16.35" data-pop style="margin-top:30px;padding:22px 26px"><div style="width:110px;height:110px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#d62976,#fa7e1e)"><img src="av.jpg" style="width:100%;height:100%;border-radius:50%;border:4px solid #fff;display:block;object-fit:cover"></div><span style="font-size:52px;font-weight:800;padding:0 14px">@wesley0a10k</span><span id="fbtn" class="fb" style="font-size:40px;padding:18px 0;width:230px;text-align:center;display:inline-block">Seguir</span></div>
+<div id="mouse" style="position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(150,150,155,.55);box-shadow:0 0 0 10px rgba(150,150,155,.18);opacity:0;z-index:9"></div></div>
+</div>
+
+<script>
+const S=[['s1',0,2.25],['s2',2.2,4.25],['s3',4.2,7.45],['s4',7.4,9.45],['s5',9.4,12.65],['s6',12.6,14.45],['s7',14.4,21]];
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-x,3);
+const bo=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const Q="barbearia perto de mim";
+window.render=function(t){
+  for(const [id,a,b] of S){const e=document.getElementById(id);
+    const i=cl((t-a)/0.25), o=cl((b-t)/0.25); e.style.opacity=Math.min(i,o);
+    e.style.transform=`scale(${1+0.04*cl((t-a)/(b-a))})`; e.style.zIndex=t>=a&&t<b?2:1;}
+  document.querySelectorAll('.el').forEach(e=>{const a=+e.dataset.a,p=cl((t-a)/0.4);
+    if(e.dataset.pop!==undefined){const s=p<=0?0.6:0.6+0.4*bo(p);e.style.opacity=cl((t-a)/0.15)*(e.style.cssText.includes('opacity:.0')&&false?1:1);e.style.transform=`scale(${s})`}
+    else{e.style.opacity=eo(p);e.style.transform=`translateY(${(1-eo(p))*70}px)`}});
+  // fade "sua barbearia" row dimmer
+  const n=Math.floor(cl((t-4.8)/0.7)*Q.length); document.getElementById('typed').textContent=Q.slice(0,n);
+  document.getElementById('cur').style.opacity=(Math.floor(t*3)%2)?1:0;
+  const img=document.getElementById('siteimg'); const k2=img.offsetWidth/780;
+  const stops=[[9.95,10.25,0,(1438-112)*k2-30],[10.65,10.9,(1438-112)*k2-30,(3110-112)*k2-30],[11.2,11.55,(3110-112)*k2-30,(6972-112)*k2-20]];
+  let off=0; for(const [t0,t1,f0,f1] of stops){ if(t>=t0) off=f0+(f1-f0)*eo(cl((t-t0)/(t1-t0))); }
+  img.style.transform=`translateY(${-off}px)`;
+  {const t0=0.75,el=document.getElementById('storeimg'),sh=document.getElementById('shadow');
+   const u=t-t0; let y=0,sx=1,sy=1,op=u<0?0:1;
+   if(u>=0){ if(u<0.16){const p=u/0.16; sx=sy=0.2+0.8*p; sy*=1+0.15*Math.sin(Math.PI*p);}
+     else{const v=u-0.16; const bounces=[[0.4,100],[0.24,32],[0.14,9]]; let acc=0;
+       for(const [d,h] of bounces){ if(v<acc+d){const p=(v-acc)/d; y=-h*4*p*(1-p); if(p<0.1){sy=0.9+p;sx=1.08-p*0.8} break;} acc+=d;}}}
+   el.style.opacity=op; el.style.transform=`translateY(${y}px) scale(${sx},${sy})`;
+   const k=Math.max(0.4,1+y/200); sh.style.opacity=op*k; sh.style.transform=`scaleX(${k})`;}
+  {const m=document.getElementById('mouse'),btn=document.getElementById('fbtn');
+   const sc=document.getElementById('s7').getBoundingClientRect();
+   const r=btn.getBoundingClientRect(); const k=sc.width/1080; const tx=(r.left+r.width*0.5-sc.left)/k, ty=(r.top+r.height*0.5-sc.top)/k;
+   const p=eo(cl((t-16.75)/0.6)); const sx=1000, sy=1750;
+   m.style.opacity=cl((t-16.75)/0.15);
+   const x=sx+(tx-sx)*p, y=sy+(ty-sy)*p - Math.sin(Math.PI*p)*120;
+   const press=(t>17.45&&t<17.6)?0.85:1;
+   m.style.transform=`translate(${x}px,${y}px) scale(${press})`; m.style.background=(t>17.45&&t<17.6)?'rgba(120,120,125,.7)':'rgba(150,150,155,.55)';
+   const on=t>=17.55;
+   btn.textContent=on?'Seguindo':'Seguir';
+   btn.style.background=on?'#e6ecff':'#1f3fe0'; btn.style.color=on?'#1f3fe0':'#fff';
+   btn.style.transform=`scale(${(t>17.45&&t<17.6)?0.9:(on&&t<17.85?1+0.08*Math.sin((t-17.55)/0.3*Math.PI):1)})`;}
+  document.getElementById('chk').style.opacity=cl((t-15.2)/0.2);
+};
+render(0);
+</script></body></html>
