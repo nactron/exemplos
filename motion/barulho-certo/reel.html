@@ -1,0 +1,251 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#03050b;--card:#0b1129;--card2:#0e1736;--line:#1d2853;--ink:#f3f5ff;--mut:#a3abc9;--blue:#1463ff;--lav:#8aa4ff;--g:#2fd27a;--y:#ffb020;--r:#ff4d5a}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;overflow:hidden}
+.el{opacity:0;will-change:transform}
+.glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px)}
+.h1{font-size:118px;font-weight:700;letter-spacing:-4px;line-height:1.02}
+.h2{font-size:64px;font-weight:600;letter-spacing:-1.5px;color:var(--mut)}
+.lav{color:var(--lav)}.red{color:var(--r)}
+.logo{display:flex;align-items:center;gap:36px}
+.lbox{width:190px;height:190px;border-radius:54px;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 90px rgba(20,99,255,.8),0 0 0 2px rgba(140,170,255,.4) inset}
+.lword{font-size:128px;font-weight:700;letter-spacing:-4px}
+/* phone */
+.phone{position:relative;width:640px;height:1300px;border-radius:96px;background:#0a0c14;padding:20px;box-shadow:0 0 0 3px #1f2742,0 50px 120px rgba(0,0,0,.7)}
+.scr{position:relative;width:600px;height:1260px;border-radius:78px;overflow:hidden;background:radial-gradient(120% 60% at 50% -10%,#0c1a4a 0%,transparent 60%),var(--bg)}
+.ui{position:absolute;left:0;top:0;width:390px;height:819px;transform:scale(1.5385);transform-origin:0 0;padding:52px 16px 0}
+.pane{position:absolute;inset:0;padding:52px 16px 0;opacity:0}
+.notch{position:absolute;top:14px;left:50%;margin-left:-58px;width:116px;height:32px;border-radius:20px;background:#000;z-index:5}
+.bar{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.dot{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 18px rgba(20,99,255,.6)}
+.prog{margin-left:auto;display:flex;gap:6px}.prog i{width:22px;height:5px;border-radius:9px;background:var(--line)}.prog i.on{background:var(--blue);box-shadow:0 0 8px rgba(20,99,255,.8)}
+.ah1{font-size:31px;line-height:1.08;text-align:center;margin:22px 0 10px;font-weight:700;letter-spacing:-.3px}
+.ah1 em{font-style:normal;color:var(--lav)}
+.lead{text-align:center;color:var(--mut);font-size:15px;line-height:1.45}
+.orbit{position:relative;width:280px;height:280px;margin:30px auto 24px}
+.ring{position:absolute;border:1px solid #1e2850;border-radius:50%;inset:0}.ring.r2{inset:17%}
+.spin{position:absolute;inset:0}.spin.s2{inset:17%}
+.sat{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--card2);border:1px solid #2a3768;display:grid;place-items:center;color:var(--lav)}
+.sat svg{width:22px;height:22px}
+.orbb{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3d7bff,#0b47d6);border:3px solid #5c8cff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(20,99,255,.12),0 0 60px rgba(20,99,255,.7)}
+.orbb svg{width:44%;height:44%}
+.pulse{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(92,140,255,.6)}
+.hint{text-align:center;color:var(--lav);font-weight:600;font-size:15px;margin-bottom:14px}
+.btnp{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:16px;background:var(--blue);box-shadow:0 8px 34px rgba(20,99,255,.55);font-weight:600;font-size:18px}
+.shot{position:relative;border-radius:24px;overflow:hidden;border:1px solid #2f4bb8;box-shadow:0 0 40px rgba(20,99,255,.25);height:268px;margin-top:18px;background:#05070e}
+.shot svg.ph{width:100%;height:100%;display:block}
+.scanl{position:absolute;left:0;right:0;height:38%;background:linear-gradient(180deg,transparent,rgba(20,99,255,.35),transparent);border-bottom:2px solid #5c8cff}
+.corner{position:absolute;width:24px;height:24px;border:3px solid #fff;opacity:.85;z-index:1}
+.c1{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}.c2{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.c3{bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 8px}.c4{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.tagf{position:absolute;z-index:2;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(4,8,20,.85);border:1px solid #2a3768;border-radius:999px;padding:5px 13px;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tagf i{width:8px;height:8px;border-radius:50%;background:var(--r);box-shadow:0 0 8px var(--r)}
+.steps{display:grid;gap:10px;margin-top:18px}
+.steps span{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:15px;opacity:.35}
+.steps span b{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;color:#fff}
+.steps span.on{opacity:1;color:var(--ink)}.steps span.on b{border-color:var(--blue);border-top-color:transparent}
+.steps span.ok{opacity:1;color:var(--ink)}.steps span.ok b{background:var(--blue);border-color:var(--blue);box-shadow:0 0 10px rgba(20,99,255,.8)}
+.avatar{width:124px;height:124px;margin:18px auto 12px;border-radius:50%;border:3px solid var(--blue);box-shadow:0 0 0 8px rgba(20,99,255,.1),0 0 50px rgba(20,99,255,.6);overflow:hidden;background:#05070e}
+.pillt{display:inline-block;border:1px solid #2a3e8f;background:rgba(20,99,255,.12);color:var(--lav);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.rname{font-size:32px;font-weight:700;margin-top:8px}
+.aiok{color:var(--g);font-weight:600;font-size:15px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.1}.stat span{font-size:12px;color:var(--mut)}
+.mcause{background:linear-gradient(160deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:10px;text-align:left}
+.mcause b{font-size:16px}.mcause p{font-size:13px;color:var(--mut);margin-top:4px}
+/* big floating cause cards */
+.fc{position:absolute;width:760px;background:linear-gradient(160deg,#101b40,#0b1129 60%);border:2px solid #3456c9;border-radius:40px;padding:34px 40px;text-align:left;box-shadow:0 0 70px rgba(20,99,255,.35),0 30px 60px rgba(0,0,0,.6)}
+.fc .t{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.fc .t b{font-size:46px;letter-spacing:-1px}
+.sev{font-size:28px;font-weight:700;border-radius:999px;padding:8px 22px;white-space:nowrap;border:2px solid}
+.pg{color:var(--g);border-color:rgba(47,210,122,.45);background:rgba(47,210,122,.12)}
+.py{color:var(--y);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.12)}
+.pr{color:var(--r);border-color:rgba(255,77,90,.5);background:rgba(255,77,90,.14)}
+.fc .s{font-size:32px;color:var(--mut);margin-top:12px}
+.fc .c{font-size:36px;font-weight:700;margin-top:14px}
+.touch{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.38);border:4px solid rgba(255,255,255,.85);box-shadow:0 0 30px rgba(0,0,0,.5);opacity:0;z-index:20}
+.cta{background:var(--blue);color:#fff;font-size:118px;font-weight:700;padding:34px 80px;border-radius:44px;letter-spacing:-3px;box-shadow:0 0 90px rgba(20,99,255,.7)}
+.bars{display:flex;align-items:center;gap:12px;height:260px;margin-top:90px}
+.bars i{width:16px;border-radius:10px;background:var(--lav);box-shadow:0 0 18px rgba(138,164,255,.8)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:30;pointer-events:none}
+</style></head><body>
+
+<!-- A: abertura com brilho + logo -->
+<div class="sc" id="sA">
+  <div class="glow" id="aglow" style="width:900px;height:700px;background:radial-gradient(circle,rgba(20,99,255,.9),rgba(20,99,255,0) 70%)"></div>
+  <div class="logo el" id="alogo">
+    <div class="lbox"><svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path id="awave" d="M3 12h3l2-5 4 10 2-5h7"/></svg></div>
+    <div class="lword">Barulho<br>Certo</div>
+  </div>
+</div>
+
+<!-- B: dor -->
+<div class="sc" id="sB">
+  <div class="glow" style="width:900px;height:900px;top:700px;background:radial-gradient(circle,rgba(20,99,255,.35),transparent 70%)"></div>
+  <div class="el h2" data-a="2.6">Seu carro fez um</div>
+  <div class="el h1" data-a="2.85" data-pop style="margin-top:20px">barulho<br><span class="lav">estranho?</span></div>
+  <div class="bars el" data-a="3.0" id="bars"></div>
+</div>
+
+<!-- C: mecânico -->
+<div class="sc" id="sC">
+  <div class="el h2" data-a="5.25">Levou no mecânico...</div>
+  <div class="el h1" data-a="5.95" data-pop style="margin-top:40px;font-size:104px">e voltou com o<br><span class="red">mesmo barulho.</span></div>
+</div>
+
+<!-- D/E/F: celular -->
+<div class="sc" id="sP" style="justify-content:flex-start;padding-top:120px">
+  <div class="glow" id="pglow" style="width:1000px;height:1200px;top:380px;background:radial-gradient(circle,rgba(20,99,255,.75),rgba(20,99,255,0) 68%)"></div>
+  <div class="el h2" id="ptxt" data-a="7.75" style="color:#fff;font-weight:700;font-size:66px;margin-bottom:60px;height:80px">Agora é só fotografar a peça</div>
+  <div id="pwrap" style="perspective:2200px">
+  <div class="phone" id="phone"><div class="scr"><div class="notch"></div>
+   <div class="ui">
+    <!-- home -->
+    <div class="pane" id="pH">
+      <div class="bar"><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 4 10 2-5h7"/></svg></span>Barulho Certo<div class="prog"><i class="on"></i><i></i><i></i></div></div>
+      <div class="ah1">Descubra o barulho do seu carro <em>antes do mecânico</em></div>
+      <p class="lead">Fotografe a peça e veja na hora as causas mais comuns, a gravidade e quanto custa arrumar.</p>
+      <div class="orbit"><div class="ring"></div><div class="ring r2"></div><div class="spin" id="o1"></div><div class="spin s2" id="o2"></div>
+        <div class="orbb" id="orbb"><div class="pulse" id="pulse"></div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div></div>
+      <p class="hint">Toque na câmera pra começar</p>
+      <div class="btnp">Fotografar a peça →</div>
+    </div>
+    <!-- analisando -->
+    <div class="pane" id="pS">
+      <div class="bar"><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 4 10 2-5h7"/></svg></span>Barulho Certo<div class="prog"><i class="on"></i><i class="on"></i><i></i></div></div>
+      <div class="ah1">Analisando <em>sua foto</em></div>
+      <p class="lead">A IA está identificando qual peça do carro aparece na imagem.</p>
+      <div class="shot"><svg class="ph" viewBox="0 0 400 268" preserveAspectRatio="xMidYMid slice"><use href="#disc"/></svg><div class="scanl" id="scanl"></div><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><span class="tagf"><i></i>Analisando com IA</span></div>
+      <div class="steps" id="steps"><span><b></b>Lendo a imagem</span><span><b></b>Reconhecendo a peça</span><span><b></b>Buscando as causas</span></div>
+    </div>
+    <!-- resultado -->
+    <div class="pane" id="pR" style="text-align:center">
+      <div class="bar"><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 4 10 2-5h7"/></svg></span>Barulho Certo<div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div class="avatar"><svg viewBox="0 0 400 268" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><use href="#disc"/></svg></div>
+      <span class="pillt">Identificado pela IA</span>
+      <div class="rname">Freios</div>
+      <div class="aiok">✓ <span id="pct">0</span>% de certeza</div>
+      <div class="stats"><div class="stat"><b style="color:var(--r)">2</b><span>Urgentes</span></div><div class="stat"><b style="color:var(--y)">2</b><span>Resolver logo</span></div><div class="stat"><b style="color:var(--g)">1</b><span>Podem esperar</span></div></div>
+      <div class="mcause"><b>Pastilhas gastas</b><p>Chiado agudo ou apito metálico ao frear.</p></div>
+      <div class="mcause"><b>Disco empenado</b><p>Trepidação no pedal ou no volante ao frear.</p></div>
+    </div>
+   </div>
+   <div class="flash" id="flash"></div>
+  </div></div>
+  </div>
+  <div class="touch" id="touch"></div>
+  <div class="fc el" data-a="14.55" data-fly="-1" style="top:820px;left:160px"><div class="t"><b>Pastilhas gastas</b><span class="sev py">Resolva logo</span></div><div class="s">Chiado agudo ao frear</div><div class="c">R$ 150 a R$ 350</div></div>
+  <div class="fc el" data-a="15.05" data-fly="1" style="top:1120px;left:160px"><div class="t"><b>Disco empenado</b><span class="sev py">Resolva logo</span></div><div class="s">Trepida o pedal ao frear</div><div class="c">R$ 300 a R$ 900</div></div>
+  <div class="fc el" data-a="15.55" data-fly="-1" style="top:1420px;left:160px"><div class="t"><b>Pinça travando</b><span class="sev pr">Pare o carro</span></div><div class="s">Cheiro de queimado, puxa pro lado</div><div class="c">R$ 250 a R$ 700</div></div>
+</div>
+
+<!-- G: tagline -->
+<div class="sc" id="sG">
+  <div class="glow" style="width:1000px;height:800px;background:radial-gradient(circle,rgba(20,99,255,.45),transparent 70%)"></div>
+  <div class="el h1" data-a="16.95" style="font-size:128px">Descubra<br>o barulho</div>
+  <div class="el h1 lav" data-a="17.55" data-pop style="font-size:128px;margin-top:30px;text-shadow:0 0 60px rgba(138,164,255,.6)">antes do<br>mecânico.</div>
+</div>
+
+<!-- H: logo + CTA -->
+<div class="sc" id="sH">
+  <div class="glow" id="hglow" style="width:1000px;height:700px;top:330px;background:radial-gradient(circle,rgba(20,99,255,.85),rgba(20,99,255,0) 70%)"></div>
+  <div class="logo el" data-a="19.05" data-pop style="transform-origin:center"><div class="lbox"><svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 4 10 2-5h7"/></svg></div><div class="lword" style="text-align:left">Barulho<br>Certo</div></div>
+  <div class="el" data-a="19.9" style="margin-top:170px;font-size:76px;font-weight:700;letter-spacing:-2px">Comente</div>
+  <div class="el cta" data-a="20.15" data-pop style="margin-top:40px">"APP" <span id="chk" style="opacity:0">✓</span></div>
+  <div class="el h2" data-a="20.7" style="font-size:50px;margin-top:56px">que eu te mando o link no direct</div>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+ <radialGradient id="gm" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#d9dde6"/><stop offset=".55" stop-color="#8a909c"/><stop offset="1" stop-color="#3b3f48"/></radialGradient>
+ <radialGradient id="gt" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#1a1c22"/><stop offset=".9" stop-color="#2a2d35"/><stop offset="1" stop-color="#0d0e12"/></radialGradient>
+ <linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#a3120f"/></linearGradient>
+ <radialGradient id="gbg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#2a2f3a"/><stop offset="1" stop-color="#07080c"/></radialGradient>
+ <g id="disc">
+  <rect width="400" height="268" fill="url(#gbg)"/>
+  <circle cx="200" cy="134" r="190" fill="url(#gt)"/>
+  <circle cx="200" cy="134" r="118" fill="url(#gm)"/>
+  <circle cx="200" cy="134" r="118" fill="none" stroke="#5a5f6a" stroke-width="3"/>
+  <g fill="#2b2e35">
+   <circle cx="200" cy="44" r="6"/><circle cx="263" cy="70" r="6"/><circle cx="290" cy="134" r="6"/><circle cx="263" cy="198" r="6"/><circle cx="200" cy="224" r="6"/><circle cx="137" cy="198" r="6"/><circle cx="110" cy="134" r="6"/><circle cx="137" cy="70" r="6"/>
+   <circle cx="232" cy="52" r="5"/><circle cx="282" cy="102" r="5"/><circle cx="282" cy="166" r="5"/><circle cx="232" cy="216" r="5"/><circle cx="168" cy="216" r="5"/><circle cx="118" cy="166" r="5"/><circle cx="118" cy="102" r="5"/><circle cx="168" cy="52" r="5"/>
+  </g>
+  <circle cx="200" cy="134" r="58" fill="#6d727e" stroke="#4a4e57" stroke-width="4"/>
+  <circle cx="200" cy="134" r="20" fill="#2a2d33"/>
+  <g fill="#3a3d45"><circle cx="200" cy="100" r="8"/><circle cx="232" cy="124" r="8"/><circle cx="220" cy="162" r="8"/><circle cx="180" cy="162" r="8"/><circle cx="168" cy="124" r="8"/></g>
+  <path d="M286 52 Q340 134 286 216 L316 226 Q376 134 316 42 Z" fill="url(#gc)"/>
+  <text x="318" y="140" fill="#fff" font-family="DM Sans" font-weight="700" font-size="18" transform="rotate(90 318 134)">BREMBO</text>
+  <ellipse cx="160" cy="90" rx="60" ry="22" fill="#fff" opacity=".12" transform="rotate(-30 160 90)"/>
+ </g>
+</defs></svg>
+
+<script>
+const ICON={cambio:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',freio:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M5 7a9 9 0 0 1 5-4"/>',motor:'<path d="M4 9h3l2-2h5l2 2h2v3h2v-2h1v6h-1v-2h-2v3h-3l-2 2H8l-2-2H4z"/>',suspensao:'<path d="M12 2v3M12 19v3M7 5h10M7 19h10M8 7l8 2-8 2 8 2-8 2 8 2"/>',escape:'<path d="M2 14h6M8 11h9a3 3 0 0 1 0 6H8z"/>',ar:'<path d="M12 2v20M4 7l16 10M20 7L4 17"/>',roda:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',direcao:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10h6.5M14 10h6.5M12 14v7"/>',partida:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5M17 7V5"/>',embreagem:'<rect x="6" y="3" width="12" height="7" rx="2"/><path d="M12 10v6M8 21h8"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>';
+const place=(el,ids,off=0)=>{el.innerHTML=ids.map((k,i)=>{const a=i/ids.length*2*Math.PI-Math.PI/2+off;return '<div class="sat" style="left:'+(50+50*Math.cos(a))+'%;top:'+(50+50*Math.sin(a))+'%">'+svg(k)+'</div>'}).join('')};
+place(document.getElementById('o1'),['cambio','freio','motor','suspensao','escape','ar']);
+place(document.getElementById('o2'),['roda','direcao','partida','embreagem'],Math.PI/4);
+const B=document.getElementById('bars'); B.innerHTML='<i></i>'.repeat(34);
+const S=[['sA',0,2.5],['sB',2.45,5.05],['sC',5.0,7.65],['sP',7.6,16.75],['sG',16.7,18.95],['sH',18.9,23]];
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const bo=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const wave=$('awave'); const WL=wave.getTotalLength(); wave.style.strokeDasharray=WL;
+window.render=function(t){
+  for(const [id,a,b] of S){const e=$(id);
+    const i=cl((t-a)/0.3), o=cl((b-t)/0.3); e.style.opacity=Math.min(i,o);
+    e.style.filter=`blur(${(1-Math.min(i,o))*14}px)`;
+    e.style.transform=`scale(${1.0+0.05*cl((t-a)/(b-a))})`; e.style.zIndex=t>=a&&t<b?2:1;}
+  document.querySelectorAll('.el[data-a]').forEach(e=>{const a=+e.dataset.a,p=cl((t-a)/0.5);
+    if(e.dataset.fly!==undefined){const d=+e.dataset.fly; const q=eo(cl((t-a)/0.55));
+      e.style.opacity=cl((t-a)/0.2); e.style.transform=`translateX(${(1-q)*d*700}px) rotate(${(1-q)*d*-8}deg) scale(${0.85+0.15*q})`; return;}
+    if(e.dataset.pop!==undefined){const s=p<=0?0.6:0.6+0.4*bo(cl((t-a)/0.45));e.style.opacity=cl((t-a)/0.15);e.style.transform=`scale(${s})`;e.style.filter=`blur(${(1-cl((t-a)/0.25))*10}px)`}
+    else{e.style.opacity=eo(p);e.style.transform=`translateY(${(1-eo(p))*60}px)`;e.style.filter=`blur(${(1-eo(p))*12}px)`}});
+  // A: brilho que cresce e revela logo
+  {const g=$('aglow'); const p=eo(cl(t/1.1)); g.style.opacity=0.25+0.75*p; g.style.transform=`scale(${0.15+0.85*p}) scaleY(${1-0.4*Math.sin(Math.PI*cl(t/1.6))})`;
+   const L=$('alogo'); const q=cl((t-0.55)/0.6); L.style.opacity=eo(q); L.style.filter=`blur(${(1-eo(q))*28}px)`; L.style.transform=`scale(${1.25-0.25*eo(q)})`;
+   wave.style.strokeDashoffset=WL*(1-eo(cl((t-0.9)/0.7)));}
+  // B: barras de áudio
+  {const bars=B.children; for(let i=0;i<bars.length;i++){const x=i/bars.length;
+    const env=Math.sin(Math.PI*x); const burst=(Math.sin(t*9+i*.7)*.5+.5)*(Math.sin(t*23+i*1.9)*.5+.5);
+    const knock=Math.exp(-((t*2.6)%1)*5); bars[i].style.height=(16+env*(60+180*burst*knock+40*burst))+'px';
+    bars[i].style.background=knock>.6&&env>.5?'#ff4d5a':'#8aa4ff';}}
+  // Celular
+  {const ph=$('phone'); const a=7.6; const p=eo(cl((t-a-0.1)/1.1));
+   const zoom=t<13.4?1:1+0.0*cl((t-13.4)/1);
+   ph.style.transform=`translateY(${(1-p)*900}px) rotateX(${(1-p)*35}deg) rotateY(${Math.sin(t*0.7)*4}deg) scale(${0.92*zoom})`;
+   $('pglow').style.opacity=0.35+0.45*p+0.2*Math.sin(t*2)*p; $('pglow').style.transform=`scale(${0.7+0.3*p})`;
+   const tx=$('ptxt'); const msg=t<10.9?'Agora é só fotografar a peça':(t<13.75?'A IA identifica na hora':'E mostra as causas e o custo');
+   if(tx.textContent!==msg)tx.textContent=msg;
+   const sw=[10.9,13.75]; const ip=(s)=>cl((t-s)/0.08);
+   if(t>=10.85&&t<11.2){const q=cl((t-10.85)/0.35);tx.style.opacity=Math.abs(1-2*q);} else if(t>=13.7&&t<14.05){const q=cl((t-13.7)/0.35);tx.style.opacity=Math.abs(1-2*q);}
+   const panes={pH:[0,10.9],pS:[10.9,13.75],pR:[13.75,99]};
+   for(const k in panes){const [s,e]=panes[k]; const v=Math.min(cl((t-s)/0.2),cl((e-t)/0.2)); const el=$(k); el.style.opacity=v; el.style.transform=`translateX(${t<s+0.3?(1-eo(cl((t-s)/0.3)))*60:(t>e-0.2?-(1-cl((e-t)/0.2))*60:0)}px)`;}
+   $('o1').style.transform=`rotate(${t*9}deg)`; $('o2').style.transform=`rotate(${-t*13}deg)`;
+   document.querySelectorAll('#o1 .sat svg').forEach(s=>s.style.transform=`rotate(${-t*9}deg)`);
+   document.querySelectorAll('#o2 .sat svg').forEach(s=>s.style.transform=`rotate(${t*13}deg)`);
+   const pu=((t*0.9)%1); $('pulse').style.transform=`scale(${0.9+0.35*pu})`; $('pulse').style.opacity=1-pu;
+   // toque no botão da câmera
+   const T=$('touch'); const orb=$('orbb').getBoundingClientRect(); const sc=$('sP').getBoundingClientRect(); const k=sc.width/1080;
+   const tx2=(orb.left+orb.width/2-sc.left)/k, ty2=(orb.top+orb.height/2-sc.top)/k;
+   const mp=eo(cl((t-9.5)/0.6)); const sx=940,sy=1800;
+   T.style.opacity=t<9.5?0:(t<10.75?cl((t-9.5)/0.15):cl((10.95-t)/0.2));
+   const pr=(t>10.2&&t<10.4)?0.82:1;
+   T.style.transform=`translate(${sx+(tx2-sx)*mp}px,${sy+(ty2-sy)*mp-Math.sin(Math.PI*mp)*140}px) scale(${pr})`;
+   $('orbb').style.transform=`scale(${(t>10.2&&t<10.4)?0.9:1})`;
+   $('flash').style.opacity=t>=10.35&&t<10.9?0.85*(1-cl((t-10.35)/0.5)):0;
+   // varredura
+   const sp=((t-10.9)/1.25)%1; $('scanl').style.top=(-38+138*eio(cl(sp)))+'%';
+   const st=[...$('steps').children]; const marks=[11.3,12.1,12.9];
+   st.forEach((el,i)=>{const done=t>=marks[i]+0.6, on=t>=marks[i]; el.className=done?'ok':on?'on':''; el.querySelector('b').textContent=done?'✓':'';
+     if(on&&!done) el.querySelector('b').style.transform=`rotate(${t*720}deg)`; else el.querySelector('b').style.transform='';});
+   $('pct').textContent=Math.round(94*eo(cl((t-14.0)/0.9)));
+   // celular recua quando os cards saem
+   if(t>14.3){const q=eio(cl((t-14.3)/0.6)); ph.style.transform+=` translateY(${-q*40}px) scale(${1-0.12*q})`; ph.style.filter=`brightness(${1-0.45*q})`;} else ph.style.filter='';
+  }
+  // H: brilho final
+  {$('hglow').style.opacity=0.4+0.5*eo(cl((t-18.95)/0.8))+0.1*Math.sin(t*2.4); $('chk').style.opacity=cl((t-20.75)/0.2);}
+};
+render(0);
+</script></body></html>
